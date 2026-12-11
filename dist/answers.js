@@ -1,8 +1,8 @@
 (() => {
   const questions = ['Что меня ждёт?', 'В чём смысл?', 'Как жить?', 'Куда мы идём?', 'Кто мы?', 'Откуда мы?', 'Что мне пора отпустить?', 'О чём я молчу?', 'Что я увижу, если остановлюсь?', 'Что взять с собой в завтра?'];
   const presaves = { 'Метель': 'https://band.link/dm_snowstorm' };
-  const answers = window.SONG_ANSWERS.flatMap(entry => entry.quotes.map(lines => ({ entry, lines })));
-  if (!answers.length) return;
+  const songs = window.SONG_ANSWERS.filter(entry => entry.quotes.length);
+  if (!songs.length) return;
   const dialog = byId('answer-dialog');
   const viewport = window.visualViewport;
   function fitDialog() {
@@ -71,25 +71,27 @@
   let timer;
   let previous;
   const pick = items => items[Math.floor(Math.random() * items.length)];
-  const historyKey = 'dm.shownQuotes.v1';
+  const historyKey = 'dm.shownSongs.v1';
   let shown = [];
+
   function nextAnswer() {
     try {
       const saved = JSON.parse(localStorage.getItem(historyKey));
       if (Array.isArray(saved)) shown = saved;
     } catch { /* Keep using this page's history when storage is unavailable. */ }
+
     const seen = new Set(shown);
-    let pool = answers.filter(answer => !seen.has(answer.lines));
+    let pool = songs.filter(entry => !seen.has(entry.song));
     if (!pool.length) {
-      const last = shown[shown.length - 1];
-      pool = answers.filter(answer => answer.lines !== last);
+      const last = shown.at(-1);
+      pool = songs.filter(entry => entry.song !== last);
       shown = [];
     }
-    const answer = pick(pool.length ? pool : answers);
-    shown.push(answer.lines);
+    const entry = pick(pool.length ? pool : songs);
+    shown.push(entry.song);
     try { localStorage.setItem(historyKey, JSON.stringify(shown)); }
     catch { /* The in-memory history still covers this visit. */ }
-    return answer;
+    return { entry, lines: pick(entry.quotes) };
   }
   byId('ask-song').hidden = false;
 
