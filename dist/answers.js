@@ -1,6 +1,6 @@
 (() => {
   const questions = ['Что меня ждёт?', 'В чём смысл?', 'Как жить?', 'Куда мы идём?', 'Кто мы?', 'Откуда мы?', 'Что мне пора отпустить?', 'О чём я молчу?', 'Что я увижу, если остановлюсь?', 'Что взять с собой в завтра?'];
-  const presaves = { 'Метель': 'https://band.link/dm_snowstorm' };
+  const presaves = {};
   const songs = window.SONG_ANSWERS.filter(entry => entry.quotes.length);
   if (!songs.length) return;
   const dialog = byId('answer-dialog');

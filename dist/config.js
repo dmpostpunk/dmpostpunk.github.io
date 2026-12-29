@@ -69,6 +69,7 @@ window.SITE = {
   allSongs: { embed: 'https://music.yandex.ru/iframe/playlist/ad-chaik/1070', cassette: 'cassettes/happy.png', title: 'Счастье мое, я здесь и я жду тебя', background: 'scenes/all-songs.png', credit: 'Автор фото: Алексей Бусыгин' },
   songs: [
     { song: 'Поезда', iframe: 'https://music.yandex.ru/iframe/album/42083980/track/136041767' },
+    { song: 'Метель', iframe: 'https://music.yandex.ru/iframe/album/44991199/track/158357599' },
     { song: 'Солнце', iframe: 'https://music.yandex.ru/iframe/album/44990554/track/158356198' },
     { song: 'Горизонт', iframe: 'https://music.yandex.ru/iframe/album/44990560/track/158356211' },
     { song: 'Панельки', iframe: 'https://music.yandex.ru/iframe/album/39958696/track/146676507' },
@@ -85,7 +86,7 @@ window.SITE = {
     { song: 'Разлука', iframe: 'https://music.yandex.ru/iframe/album/41134917/track/149228796' },
     { song: 'Черная вода', iframe: 'https://music.yandex.ru/iframe/album/41171301/track/149306835' },
   ],
-  soonUrl: 'https://band.link/dm_snowstorm',
+  soonUrl: 'https://band.link/dm_flashback',
   about: 'Дворец молодежи - артист из России в жанре postpunk/new wave, попадал в Нитро Яндекса и многочисленные плейлисты',
   backgroundSeconds: 60,
   grain: { size: 1, fps: 9, opacity: 0.075 },
